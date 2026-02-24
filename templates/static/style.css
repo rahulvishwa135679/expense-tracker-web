@@ -1,0 +1,99 @@
+body {
+    background: #0f172a;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    margin: 0;
+}
+
+.container {
+    width: 95%;
+    margin: auto;
+    padding: 10px;
+}
+
+h1 {
+    text-align: center;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.top-grid {
+    display: grid;
+    grid-template-columns: 1fr 180px;
+    gap: 15px;
+    align-items: center;
+}
+
+.card {
+    display: flex;
+    gap: 10px;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0;
+}
+
+input, select, button {
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+}
+
+button {
+    background: #38bdf8;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.chart-box {
+    width: 180px;
+    height: 180px;
+    margin: auto;
+}
+
+canvas {
+    max-width: 180px !important;
+    max-height: 180px !important;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #334155;
+    padding: 6px;
+    text-align: center;
+}
+
+.summary {
+    list-style: none;
+    padding: 0;
+}
+
+.summary li {
+    background: #1e293b;
+    margin: 4px 0;
+    padding: 6px;
+    border-radius: 5px;
+}
+
+.reset {
+    display: inline-block;
+    margin-top: 10px;
+    background: red;
+    padding: 6px 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.alert {
+    color: red;
+    font-weight: bold;
+    text-align: center;
+}

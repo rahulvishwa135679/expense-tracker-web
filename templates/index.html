@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Expense Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Smart Expense Tracker</h1>
+
+    <div class="top-grid">
+
+        <form method="POST" class="card">
+            <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+            <select name="category">
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Other</option>
+            </select>
+            <input type="text" name="description" placeholder="Description" required>
+            <button type="submit">Add</button>
+        </form>
+
+        <!-- MEDIUM SIZE PIE CHART -->
+        <div class="chart-box">
+            <canvas id="expenseChart" width="260" height="260"></canvas>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <form method="POST">
+            <input type="number" name="budget" placeholder="Set Monthly Budget" required>
+            <button type="submit" name="set_budget">Set Budget</button>
+        </form>
+    </div>
+
+    <h2>Total Expense: ₹ {{ total }}</h2>
+    <h3>Current Budget: ₹ {{ budget }}</h3>
+
+    {% if alert %}
+    <h2 class="alert">⚠ Budget Exceeded!</h2>
+    {% endif %}
+
+    <h3>Category Summary</h3>
+    <ul class="summary">
+        {% for k, v in summary.items() %}
+        <li>{{ k }} → ₹ {{ v }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>All Expenses</h3>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Description</th>
+        </tr>
+        {% for e in expenses %}
+        <tr>
+            <td>{{ e[0] }}</td>
+            <td>{{ e[1] }}</td>
+            <td>{{ e[2] }}</td>
+            <td>{{ e[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/reset" class="reset">Reset All Data</a>
+</div>
+
+<!-- DATA HOLDER -->
+<div id="chart-data"
+     data-labels='{{ summary.keys() | list | tojson }}'
+     data-values='{{ summary.values() | list | tojson }}'>
+</div>
+
+<script>
+    const chartDiv = document.getElementById("chart-data");
+
+    const labels = JSON.parse(chartDiv.dataset.labels);
+    const data = JSON.parse(chartDiv.dataset.values);
+
+    new Chart(document.getElementById('expenseChart').getContext('2d'), {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: data
+            }]
+        },
+        options: {
+            responsive: false,
+            maintainAspectRatio: false,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Expense Breakdown'
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
